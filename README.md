@@ -7,7 +7,7 @@
 > *Push your limits. Every rep counts.*
 
 ---
-Train-Daily Live Page https://train-48pdz6xwb-wanjiru-julian-wambuis-projects.vercel.app/
+# 💪 Train-Daily Live Page: https://train-48pdz6xwb-wanjiru-julian-wambuis-projects.vercel.app/
 
 ## Overview
 

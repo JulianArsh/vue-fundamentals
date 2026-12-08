@@ -1,123 +1,84 @@
-# 💪 TRAIN-DAILY v1.0 — 30-Day Workout Protocol
+# TRAIN-DAILY
 
-![Train-Daily Landing Page](./src/assets/screenshot2.png)
+TRAIN-DAILY is a Vue 3 workout planner and progress tracker for a 30-session Push / Pull / Legs program. It guides you through each workout, lets you record exercise weights, and saves your progress in the browser so you can pick up where you left off.
 
-![Train-Daily Dashboard](./src/assets/screenshot.png)
+![TRAIN-DAILY landing page](./src/assets/screenshot2.png)
 
-> *Push your limits. Every rep counts.*
+![TRAIN-DAILY workout dashboard](./src/assets/screenshot.png)
 
----
-# 💪 Train-Daily Live Page: https://train-48pdz6xwb-wanjiru-julian-wambuis-projects.vercel.app/
-
-## Overview
-
-**TRAIN-DAILY** is a structured 30-session Push / Pull / Legs workout tracker built with **Vue 3**. It guides users through a complete training protocol with exercise descriptions, curated YouTube tutorials, and weight logging — all in a sleek dark-themed UI.
-
----
+**Live demo:** [Open TRAIN-DAILY](https://train-48pdz6xwb-wanjiru-julian-wambuis-projects.vercel.app/)
 
 ## Features
 
-- 🗓️ **30 pre-programmed sessions** cycling through Push, Pull, and Legs days
-- 🏋️ **Warmup + main workout** sections per session with sets, reps, and weight logging
-- 📖 **Exercise guide modal** with descriptions and direct YouTube video links for every movement
-- 💾 **Save & complete** workflow with workout progress persistence
-- 🎨 **Per-workout-type theming** — orange for Push, blue for Pull, green for Legs
-- 🌙 **Light / dark mode** support
-- 📱 **Mobile-first** responsive layout
+- A 30-session program that cycles through Push, Pull, and Legs days.
+- Warmup and main-workout exercises with prescribed sets and reps.
+- Exercise information with descriptions and relevant video links.
+- Weight entry for each exercise, with workout completion tracking and a dashboard that points to the first incomplete session.
+- Light and dark themes, including an option to follow the system theme on first visit.
+- Rules and training tips pages, plus a responsive layout for smaller screens.
+- Browser-based persistence for workout progress and theme preference.
 
----
+## How it works
 
-## Tech Stack
+Start from the welcome page and open the dashboard to choose a session. Each workout presents its warmup and exercises; enter weights as you train and save the session to return to the dashboard. A session is considered complete when all of its main-workout weight fields have values. The dashboard identifies the first incomplete session so you can continue the program in order.
 
-| Layer | Technology |
-|-------|-----------|
-| Framework | Vue 3 (Composition API, `<script setup>`) |
-| Styling | Scoped CSS with CSS custom properties |
-| Fonts | Bebas Neue, Syne, JetBrains Mono |
-| Icons | Font Awesome 6 |
-| Images | Unsplash |
+Workout progress is stored in `localStorage` under `workouts`. The selected theme is stored under `fanta-theme`. This means data remains in the current browser and is not synchronized between devices.
 
----
+## Technology
 
-## Project Structure
+- [Vue 3](https://vuejs.org/) with Composition API and Single-File Components
+- [Vite](https://vite.dev/) for local development and production builds
+- JavaScript ES modules
+- CSS, including the project theme styles in `src/fanta.css`
 
-```
-src/
-├── components/
-│   ├── Workout.vue     # Main workout session view
-│   └── Portal.vue          # Exercise detail modal (slide-up sheet)
-└── utils/
-    └── index.js            # Workout data, descriptions, YouTube links, helpers
-```
+## Project structure
 
----
-
-## Key Files
-
-### `index.js`
-Central data store exporting:
-- `workoutProgram` — all 30 sessions with warmup and workout arrays
-- `exerciseDescriptions` — how-to text for every exercise
-- `youtubeVideos` — curated direct YouTube links per exercise
-- `exerciseImages` — Unsplash thumbnail map
-- `gymHealthFacts` — rotating daily intel facts
-- Helper functions: `getImg()`, `getBadgeClass()`, `getDotClass()`
-
-### `Workout.vue`
-Displays a single workout session. Accepts:
-| Prop | Type | Description |
-|------|------|-------------|
-| `data` | `Object` | Reactive weight log keyed by session → exercise name |
-| `selectedWorkout` | `Number` | Index (0–29) of the active session |
-| `handleSaveWorkout` | `Function` | Called on save or complete |
-| `isWorkoutComplete` | `Boolean` | Enables the Complete button when all weights are logged |
-
-### `Portal.vue`
-Exercise info modal. Accepts:
-| Prop | Type | Description |
-|------|------|-------------|
-| `exerciseName` | `String` | Name of the selected exercise |
-| `description` | `String` | How-to description text |
-| `heroImage` | `String` | Unsplash image URL |
-| `youtubeUrl` | `String` | Direct YouTube watch link |
-| `accent` | `String` | Hex colour matching the current workout type |
-| `handleCloseModal` | `Function` | Closes the modal |
-
----
-
-## Workout Split
-
-```
-Day 01 → Push   Day 02 → Pull   Day 03 → Legs
-Day 04 → Push   Day 05 → Pull   Day 06 → Legs
-...repeating for 30 days
+```text
+.
+├── index.html
+├── package.json
+├── vite.config.js
+└── src/
+    ├── App.vue                 # Application state, navigation, persistence, and theme
+    ├── main.js                 # Creates and mounts the Vue application
+    ├── fanta.css               # Base theme and global styles
+    ├── style.css               # Additional global styles
+    ├── Components/
+    │   ├── layout/Layout.vue   # Shared page layout and navigation
+    │   ├── pages/              # Welcome, dashboard, and workout views
+    │   ├── Portal.vue          # Exercise information dialog
+    │   ├── Grid.vue            # Workout-session grid
+    │   ├── Rules.vue           # Program guidance
+    │   └── Tips.vue            # Training tips
+    ├── utils/index.js          # Workout program data and exercise content
+    └── assets/                 # Screenshots and other static assets
 ```
 
-Each session includes **2 warmup exercises** and **5 main lifts**.
+The workout plan and exercise-related content are maintained in `src/utils/index.js`. `src/App.vue` coordinates the current page, selected workout, weight data, completion state, and saved theme.
 
----
+## Run locally
 
-## Getting Started
+### Requirements
+
+Use a Node.js version supported by the project: `^20.19.0` or `>=22.12.0`.
+
+### Install and start
 
 ```bash
-# Install dependencies
 npm install
-
-# Run dev server
 npm run dev
-
-# Build for production
-npm run build
 ```
 
----
+Vite prints a local development URL in the terminal.
 
-## Notes
+### Available scripts
 
-- Weight inputs are **per-session** and keyed to exercise names — ensure `data[sessionIndex]` is pre-initialised as an object before passing to `Workout`
-- The `exerciseImages` map in `index.js` is the single source of truth — do not redefine it locally in components
-- YouTube links use direct `watch?v=` URLs; any exercise not in the map falls back to a YouTube search
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server. |
+| `npm run build` | Create a production build in `dist/`. |
+| `npm run preview` | Preview the production build locally. |
 
----
+## Production build
 
-*TRAIN-DAILY v1.0 — SYS.ONLINE*
+Run `npm run build` to generate the static site in `dist/`. Deploy that directory with a static hosting provider; configure the provider to use the project's supported Node.js version when it runs the build.

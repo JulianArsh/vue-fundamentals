@@ -11,25 +11,30 @@ TRAIN-DAILY is a Vue 3 workout planner and progress tracker for a 30-session Pus
 ## Features
 
 - A 30-session program that cycles through Push, Pull, and Legs days.
-- Warmup and main-workout exercises with prescribed sets and reps.
-- Exercise information with descriptions and relevant video links.
-- Weight entry for each exercise, with workout completion tracking and a dashboard that points to the first incomplete session.
-- Light and dark themes, including an option to follow the system theme on first visit.
-- Rules and training tips pages, plus a responsive layout for smaller screens.
+- Separate warmup and main-workout sections, with sets and reps shown for each exercise.
+- Exercise guide dialogs with movement descriptions, imagery, and YouTube tutorial links.
+- Weight entry for each main-workout exercise, with a completion state and dashboard session counter.
+- A session grid that guides progress in order while allowing access to sessions up to the first incomplete session.
+- Light and dark themes; the first visit follows the device color preference when available.
+- Rules and training tips pages, a responsive layout, and a daily fitness fact on the dashboard.
 - Browser-based persistence for workout progress and theme preference.
 
-## How it works
+## Using the app
 
-Start from the welcome page and open the dashboard to choose a session. Each workout presents its warmup and exercises; enter weights as you train and save the session to return to the dashboard. A session is considered complete when all of its main-workout weight fields have values. The dashboard identifies the first incomplete session so you can continue the program in order.
+1. Open the welcome screen and continue to the dashboard.
+2. Start the suggested session with **Initiate Session**, or select an available day from the 30-session grid. Later sessions remain locked until earlier sessions have been completed.
+3. Review the warmup and main workout. Select an exercise's information button to read its guide and open its YouTube tutorial.
+4. Enter a weight for every exercise in the main workout. Warmup exercises are displayed for reference and do not have editable weight fields.
+5. Choose **Save & Exit** to save your current entries and return to the dashboard. This is available even when the workout is incomplete.
+6. Once every main-workout weight field has a value, **Complete** becomes available. Completing the session saves it and updates the dashboard's suggested next session.
 
-Workout progress is stored in `localStorage` under `workouts`. The selected theme is stored under `fanta-theme`. This means data remains in the current browser and is not synchronized between devices.
+The dashboard's **Initiate Session** action opens the first incomplete session. The session grid also allows revisiting earlier sessions and opening the current first incomplete session.
 
-## Technology
+## Progress and saved data
 
-- [Vue 3](https://vuejs.org/) with Composition API and Single-File Components
-- [Vite](https://vite.dev/) for local development and production builds
-- JavaScript ES modules
-- CSS, including the project theme styles in `src/fanta.css`
+Workout entries are saved in the browser's `localStorage` under `workouts`; the theme preference is stored under `fanta-theme`. Data is local to the browser and site origin, is not synchronized to other devices, and may be lost if the browser's site data is cleared. No account or remote workout database is used.
+
+The **Reset Plan** control is available after all 30 sessions have been marked complete. It clears the saved workout entries and starts the plan over; use it only if you intend to erase that browser's saved progress.
 
 ## Project structure
 
@@ -47,14 +52,22 @@ Workout progress is stored in `localStorage` under `workouts`. The selected them
     │   ├── layout/Layout.vue   # Shared page layout and navigation
     │   ├── pages/              # Welcome, dashboard, and workout views
     │   ├── Portal.vue          # Exercise information dialog
-    │   ├── Grid.vue            # Workout-session grid
+    │   ├── Grid.vue            # Workout-session grid and reset control
     │   ├── Rules.vue           # Program guidance
     │   └── Tips.vue            # Training tips
-    ├── utils/index.js          # Workout program data and exercise content
+    ├── utils/index.js          # Workout data, exercise descriptions, and video links
     └── assets/                 # Screenshots and other static assets
 ```
 
-The workout plan and exercise-related content are maintained in `src/utils/index.js`. `src/App.vue` coordinates the current page, selected workout, weight data, completion state, and saved theme.
+### Updating the workout content
+
+The session plan and exercise descriptions are maintained in `src/utils/index.js` (`workoutProgram` and `exerciseDescriptions`); exercise tutorial links are resolved by `youtubeLink`. The workout view also maps exercise names to images in `src/Components/pages/Workout.vue`. When changing an exercise name, update its related description, tutorial, and image entries as needed so the guide remains complete.
+
+## Technology
+
+- [Vue 3](https://vuejs.org/) with Composition API and Single-File Components
+- [Vite](https://vite.dev/) for local development and production builds
+- JavaScript ES modules and CSS
 
 ## Run locally
 
